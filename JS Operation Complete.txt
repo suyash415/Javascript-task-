@@ -1,0 +1,348 @@
+-->1. Even Odd
+function evenOdd(num) {
+    if (num % 2 == 0) {
+        console.log("Even Number");
+    } else {
+        console.log("Odd Number");
+    }
+}
+
+evenOdd(10);
+
+-->2.factorial
+function factorial(num) {
+    let fact = 1;
+
+    for (let i = 1; i <= num; i++) {
+        fact = fact * i;
+		
+-->4.Large of 3 numbers
+function largest(a, b, c) {
+    if (a >= b && a >= c) {
+        console.log("Largest =", a);
+    } else if (b >= a && b >= c) {
+        console.log("Largest =", b);
+    } else {
+        console.log("Largest =", c);
+    }
+}
+
+largest(10, 25, 15);		
+    }
+
+    console.log("Factorial =", fact);
+}
+
+factorial(5);
+
+-->3.Palindrome
+	function palindrome(num) {
+    let original = num;
+    let rev = 0;
+
+    while (num > 0) {
+        let digit = num % 10;
+        rev = rev * 10 + digit;
+        num = Math.floor(num / 10);
+    }
+
+    if (original == rev) {
+        return "Palindrome";
+    } else {
+        return "Not Palindrome";
+    }
+}
+
+console.log(palindrome(121));
+		
+-->4.Large of 3 numbers
+function largest(a, b, c) {
+    if (a >= b && a >= c) {
+        console.log("Largest =", a);
+    } else if (b >= a && b >= c) {
+        console.log("Largest =", b);
+    } else {
+        console.log("Largest =", c);
+    }
+}
+
+largest(10, 25, 15);		
+
+--> 5.Sum of digits
+function sumDigits(num) {
+    let sum = 0;
+
+    while (num > 0) {
+        let digit = num % 10;
+        sum = sum + digit;
+        num = Math.floor(num / 10);
+    }
+
+    return sum;
+}
+
+console.log(sumDigits(1234));
+
+-->6.Student Details()
+
+function student() {
+    let name = "Rahul";
+    let age = 20;
+    let marks = 85;
+
+    function display() {
+        console.log("Name:", name);
+        console.log("Age:", age);
+        console.log("Marks:", marks);
+    }
+
+    display();
+}
+
+student();
+
+-->7.Calculator Using Nested Functions
+function calculate(a, b) {
+
+    function add() {
+        console.log("Addition =", a + b);
+    }
+
+    function sub() {
+        console.log("Subtraction =", a - b);
+    }
+
+    function mul() {
+        console.log("Multiplication =", a * b);
+    }
+
+    add();
+    sub();
+    mul();
+}
+
+calculate(10, 5);
+
+-->8.Employee salary With bonous
+function employee() {
+    let salary = 20000;
+    let bonus = 5000;
+
+    function salaryDetails() {
+        let total = salary + bonus;
+        console.log("Total Salary =", total);
+    }
+
+    salaryDetails();
+}
+
+employee();
+-->9.Rectangel operation
+
+function rectangle(length, width) {
+
+    function area() {
+        console.log("Area =", length * width);
+    }
+
+    function perimeter() {
+        console.log("Perimeter =", 2 * (length + width));
+    }
+
+    area();
+    perimeter();
+}
+
+rectangle(10, 5);
+
+-->10.square And cube
+
+function number(num) {
+
+    function square() {
+        console.log("Square =", num * num);
+    }
+
+    function cube() {
+        console.log("Cube =", num * num * num);
+    }
+
+    square();
+    cube();
+}
+
+number(5);
+
+-->11.Calculator using call back
+
+function calculate(a, b, callback) {
+    callback(a, b);
+}
+
+function add(a, b) {
+    console.log("Addition =", a + b);
+}
+
+function sub(a, b) {
+    console.log("Subtraction =", a - b);
+}
+
+function mul(a, b) {
+    console.log("Multiplication =", a * b);
+}
+
+calculate(10, 5, add);
+calculate(10, 5, sub);
+calculate(10, 5, mul);
+
+-->12.Display usin callback
+
+function display(callback) {
+    callback();
+}
+
+function message() {
+    console.log("Welcome to JavaScript");
+}
+
+display(message);
+
+-->13. Array Element usin CallBack
+function displayArray(arr, callback) {
+    for (let i = 0; i < arr.length; i++) {
+        callback(arr[i]);
+    }
+}
+
+function print(element) {
+    console.log(element);
+}
+
+let arr = [10, 20, 30, 40, 50];
+
+displayArray(arr, print);
+
+-->14.Even number usin Filter
+
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+let even = numbers.filter(num => num % 2 == 0);
+
+console.log(even);
+
+-->15. Square of Array Elements Using map()
+
+ let numbers = [1, 2, 3, 4, 5];
+
+let square = numbers.map(num => num * num);
+
+console.log(square);
+
+-->16.counter Apllication
+
+function counter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        console.log("Counter =", count);
+    };
+}
+
+let result = counter();
+
+result();
+result();
+result();
+
+-->17.Bank Account Using Closure
+
+function bankAccount() {
+    let balance = 1000;
+
+    return {
+        deposit: function(amount) {
+            balance = balance + amount;
+            console.log("Balance =", balance);
+        },
+
+        withdraw: function(amount) {
+            if (amount <= balance) {
+                balance = balance - amount;
+                console.log("Balance =", balance);
+            } else {
+                console.log("Insufficient Balance");
+            }
+        },
+
+        checkBalance: function() {
+            console.log("Current Balance =", balance);
+        }
+    };
+}
+
+let account = bankAccount();
+
+account.deposit(500);
+account.withdraw(200);
+account.checkBalance();
+
+-->18.student Marks Management Using Closure
+
+function student() {
+    let marks = 50;
+
+    return {
+        updateMarks: function(newMarks) {
+            marks = newMarks;
+        },
+
+        displayMarks: function() {
+            console.log("Marks =", marks);
+        }
+    };
+}
+
+let s = student();
+
+s.displayMarks();
+s.updateMarks(90);
+s.displayMarks();
+
+-->19.Unique Student ID Generator
+function student() {
+    let marks = 50;
+
+    return {
+        updateMarks: function(newMarks) {
+            marks = newMarks;
+        },
+
+        displayMarks: function() {
+            console.log("Marks =", marks);
+        }
+    };
+}
+
+let s = student();
+
+s.displayMarks();
+s.updateMarks(90);
+s.displayMarks();
+
+-->20.Login Attemp Counter
+
+function loginCounter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        console.log("Failed Attempts =", count);
+    };
+}
+
+let login = loginCounter();
+
+login();
+login();
+login();
